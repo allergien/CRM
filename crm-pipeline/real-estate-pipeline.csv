@@ -1,0 +1,10 @@
+stage,description,target_sla,next_action
+New Lead,New incoming real estate lead,5 minutes,First contact attempt
+Contact Attempt 1,First phone or WhatsApp contact,15 minutes,Qualify or move to no-response
+No Response 1,First unsuccessful contact,24 hours,Second contact attempt
+Contacted,Two-way communication established,48 hours,Identify needs and budget
+Qualified,Lead requirements and intent identified,72 hours,Schedule appointment or presentation
+Appointment,Meeting or property presentation scheduled,Before meeting,Send confirmation and reminders
+Follow Up,Active nurturing and decision follow-up,Defined by sales process,Continue structured follow-up
+Won,Sale completed,-,Handover and referral process
+Lost,Opportunity closed without sale,-,Record loss reason and recycle when appropriate
