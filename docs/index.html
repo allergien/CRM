@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lead Router · Koray Yalçın</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d36;--muted:#536c73;--rule:#dce5e3;--green:#006b59;--paper:#f3f6f4}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header,footer,main{width:min(1080px,92%);margin:auto}
+header,footer,.row,.brand,.slot,.chipbar,.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:21px 0;border-bottom:1px solid var(--rule)}
+.brand{font-size:18px;font-weight:750;letter-spacing:-.5px}
+.brand svg{border-radius:10px;background:var(--green)}
+button,a,input{font:inherit}
+button,.link{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-weight:600;border-radius:9px;font-size:14px;background:white;border:1px solid #cad6d4;padding:9px 13px;text-decoration:none}
+button:hover,.link:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+:focus-visible{outline:3px solid #d98f27;outline-offset:3px}
+main{padding:32px 0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.13;letter-spacing:-1.5px;margin:0 0 10px}
+p{margin:0;color:var(--muted)}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+.chipbar{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:22px 0}
+.grid{display:grid;grid-template-columns:1.21fr 1fr;gap:20px;align-items:start}
+section{padding:23px 25px;border-radius:18px;border:1px solid var(--rule);background:white}
+h3,.overline{font-size:11px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase;margin:18px 0 4px;color:var(--muted)}
+.signal{display:flex;align-items:center;gap:12px;cursor:pointer;padding:10px 0}
+.signal+.signal,.slot+.slot{border-top:1px solid #edf1f0}
+input{width:18px;height:18px;accent-color:var(--green);margin:0;cursor:pointer;flex-shrink:0}
+.signal b{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.signal:has(:checked) b{color:var(--green)}
+.signal:has(:checked){font-weight:550}
+#clear{border:0;color:var(--green);background:#eff7f3;font-size:13px;padding:7px 11px}
+.summary{background:#12343a;color:white;border:0;margin-bottom:16px}
+.summary .overline{margin:0;color:#b1d9d0}
+.dial{border-radius:50%;width:124px;aspect-ratio:1;background:conic-gradient(var(--accent) var(--angle),#305057 0);padding:8px;flex-shrink:0}
+.inside{display:grid;place-content:center;text-align:center;height:100%;border-radius:50%;background:#12343a}
+#points{font-size:43px;font-weight:690;letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums}
+.inside small{color:#b1d9d0}
+.result{flex:1;padding-left:6px}
+#band{color:var(--accent);font-size:22px;line-height:1.2;font-weight:680;margin:6px 0}
+#queue{color:white}
+#assignment{margin-top:18px;border-top:1px solid #416066;padding-top:16px}
+#owner{display:block;font-size:20px;margin-top:4px}
+#why{color:#c3dad6;font-size:13px;margin-top:5px}
+.slot{padding:12px 0;font-size:14px;cursor:pointer}
+.slot span{display:inline-flex;gap:8px;align-items:center}
+.slot b{min-width:50px}
+.slot i{display:block;height:6px;border-radius:6px;background:#dfe8e7;flex:1;overflow:hidden}
+.slot i::before{content:"";display:block;height:100%;background:#369a85;width:var(--load)}
+.slot:has(input:not(:checked)) i::before{background:#98a6aa}
+.slot small{font-variant-numeric:tabular-nums;font-size:13px}
+.hint{font-size:13px;margin-top:7px}
+#export{width:100%;margin-top:10px}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:13px;padding:20px 0 32px;flex-wrap:wrap}
+footer a{color:var(--green);font-weight:650}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.grid section{padding:18px}.summary{margin-bottom:12px}main{padding:22px 0}.chipbar{gap:6px}.chipbar button{padding:9px 10px}.dial{width:106px}.signal{min-height:46px}.topline{align-items:flex-start}#points{font-size:36px}}
+@media(max-width:430px){.brand{font-size:16px;gap:7px}body{font-size:14px}.slot span{font-size:13px}#band{font-size:19px}.row{gap:8px}.slot{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M7 24V10h6q5 0 5 5v5q0 4 4 4h5M18 16q0-6 5-6h4" fill="none" stroke="#aff6cf" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="24" r="2.6" fill="white"/></svg> Lead Router</div>
+  <button id="language" type="button" lang="en">English</button>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <p data-t="sub"></p>
+  <div id="examples" class="chipbar"></div>
+  <div class="grid">
+    <section>
+      <div class="row"><h2 data-t="signals"></h2><button id="clear" data-t="clear"></button></div>
+      <div id="signals"></div>
+      <p class="hint" data-t="thresholds"></p>
+    </section>
+    <div>
+      <section class="summary" aria-live="polite" aria-atomic="true">
+        <div class="row">
+          <div class="dial"><div class="inside"><span id="points">0</span><small id="maximum"></small></div></div>
+          <div class="result">
+            <div class="overline" data-t="status"></div>
+            <div id="band"></div>
+            <div id="queue"></div>
+          </div>
+        </div>
+        <div id="assignment">
+          <div class="overline" data-t="suggested"></div>
+          <strong id="owner"></strong>
+          <p id="why"></p>
+        </div>
+      </section>
+      <section>
+        <h2 data-t="team"></h2>
+        <p class="hint" data-t="capacity"></p>
+        <div id="roster"></div>
+        <button id="export" data-t="download"></button>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <span>Koray Yalçın · <span data-t="privacy"></span></span>
+  <a href="https://github.com/allergien/CRM" data-t="source"></a>
+</footer>
+<script src="lead-router.js"></script>
+<script>
+"use strict";
+const copy = {
+  title: ["Gayrimenkul talebini yönlendir", "Route a real estate enquiry"],
+  sub: ["Bir örnek seç veya işaretleri değiştir. Puanı ve danışman önerisini anında gör.",
+        "Choose a sample or change the signals to see how scoring and assignment work."],
+  signals: ["Müşteri sinyalleri", "Lead signals"],
+  clear: ["Temizle", "Clear"],
+  intent: ["Talep", "Intent"], engagement: ["Etkileşim", "Engagement"], fit: ["Uygunluk", "Fit"],
+  requested_property_details: ["İlan detaylarını istedi", "Requested property details"],
+  requested_price_or_payment_plan: ["Fiyat veya ödeme planı sordu", "Asked for pricing or a payment plan"],
+  requested_appointment: ["Görüşme talep etti", "Requested an appointment"],
+  answered_call: ["Telefonu yanıtladı", "Answered a call"],
+  replied_whatsapp: ["WhatsApp mesajına yanıt verdi", "Replied on WhatsApp"],
+  opened_email: ["E-postayı açtı", "Opened an email"],
+  budget_confirmed: ["Bütçesini doğruladı", "Confirmed a budget"],
+  purchase_timeline_under_90_days: ["90 gün içinde almayı planlıyor", "Plans to buy in under 90 days"],
+  thresholds: ["0–29 soğuk · 30–59 ılık · 60 ve üzeri sıcak. Puan bir satış olasılığı değildir.",
+               "0–29 cold · 30–59 warm · 60 or more hot. Points do not measure conversion probability."],
+  status: ["Talep durumu", "Lead status"], hot: ["Sıcak", "Hot"], warm: ["Ilık", "Warm"], cold: ["Soğuk", "Cold"],
+  priority: ["Öncelikli arama", "Priority call"], "follow-up": ["Satış takibi", "Sales follow-up"],
+  nurture: ["İlgi geliştirme", "Nurture queue"], suggested: ["Önerilen danışman", "Suggested adviser"],
+  waiting: ["Atama bekliyor", "Awaiting assignment"],
+  noSeats: ["Müsait ve boş kapasitesi olan danışman yok.", "No available adviser has a free slot."],
+  load: ["Müsait danışmanlar arasında en düşük doluluk", "Lowest available workload"],
+  team: ["Danışman kapasitesi", "Adviser capacity"],
+  capacity: ["Müsait olanları işaretle. Sayılar açık talep ve toplam kapasiteyi gösterir.",
+             "Check available advisers. Counts show open leads and total capacity."],
+  download: ["Kararı JSON olarak indir", "Download decision as JSON"],
+  privacy: ["Örnek veriler yalnızca tarayıcıda işlenir.", "Sample data stays in your browser."],
+  source: ["GitHub’da incele ↗", "View on GitHub ↗"],
+  browse: ["İlk temas", "First contact"], price: ["Fiyat talebi", "Price enquiry"], appointment: ["Randevu talebi", "Appointment"]
+};
+const presets = {
+  browse: ["requested_property_details", "opened_email"],
+  price: ["requested_property_details", "requested_price_or_payment_plan", "replied_whatsapp"],
+  appointment: ["requested_appointment", "requested_property_details", "budget_confirmed", "purchase_timeline_under_90_days"]
+};
+const team = [
+  { id: "Deniz", open: 6, capacity: 8, available: true },
+  { id: "Ece", open: 4, capacity: 10, available: true },
+  { id: "Arda", open: 5, capacity: 5, available: true }
+];
+let lang = navigator.language.startsWith("tr") ? 0 : 1;
+let chosen = new Set(presets.appointment);
+let decision;
+const byId = id => document.getElementById(id);
+const tr = key => copy[key][lang];
+function update() {
+  decision = LeadRouter.route([...chosen], team);
+  const { points, maxScore, band, queue, owner } = decision;
+  const card = document.querySelector(".summary");
+  card.style.setProperty("--accent", { hot: "#91f2ca", warm: "#ffcf79", cold: "#a1d6ff" }[band]);
+  card.style.setProperty("--angle", (points / maxScore * 360) + "deg");
+  byId("points").textContent = points;
+  byId("maximum").textContent = "/ " + maxScore;
+  byId("band").textContent = tr(band);
+  byId("queue").textContent = tr(queue);
+  const best = team.find(a => a.id === owner);
+  byId("owner").textContent = owner || tr("waiting");
+  byId("why").textContent = best ? tr("load") + " · " + Math.round(best.open / best.capacity * 100) + "%" : tr("noSeats");
+  for (const button of byId("examples").children) {
+    const set = presets[button.dataset.example];
+    button.setAttribute("aria-pressed", String(chosen.size === set.length && set.every(key => chosen.has(key))));
+  }
+}
+function selectSignals(values) {
+  chosen = new Set(values);
+  document.querySelectorAll("#signals input").forEach(input => { input.checked = chosen.has(input.value); });
+  update();
+}
+function render() {
+  document.documentElement.lang = lang ? "en" : "tr";
+  byId("language").textContent = lang ? "Türkçe" : "English";
+  byId("language").lang = lang ? "tr" : "en";
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = tr(el.dataset.t); });
+  byId("examples").replaceChildren();
+  for (const [name, values] of Object.entries(presets)) {
+    const button = document.createElement("button");
+    button.dataset.example = name;
+    button.textContent = tr(name);
+    button.onclick = () => selectSignals(values);
+    byId("examples").append(button);
+  }
+  byId("signals").replaceChildren();
+  for (const [group, rules] of Object.entries(LeadRouter.defaultModel.dimensions)) {
+    const heading = document.createElement("h3");
+    heading.textContent = tr(group);
+    byId("signals").append(heading);
+    for (const [name, weight] of Object.entries(rules)) {
+      const row = document.createElement("label");
+      row.className = "signal";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = name;
+      box.checked = chosen.has(name);
+      box.onchange = () => {
+        if (box.checked) chosen.add(name);
+        else chosen.delete(name);
+        update();
+      };
+      const value = document.createElement("b");
+      value.textContent = "+" + weight;
+      row.append(box, tr(name), value);
+      byId("signals").append(row);
+    }
+  }
+  byId("roster").replaceChildren();
+  for (const agent of team) {
+    const row = document.createElement("label");
+    row.className = "slot";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = agent.available;
+    box.onchange = () => { agent.available = box.checked; update(); };
+    const name = document.createElement("b");
+    name.textContent = agent.id;
+    const bar = document.createElement("i");
+    bar.style.setProperty("--load", agent.open / agent.capacity * 100 + "%");
+    const count = document.createElement("small");
+    count.textContent = agent.open + " / " + agent.capacity;
+    row.append(box, name, bar, count);
+    byId("roster").append(row);
+  }
+  update();
+}
+byId("language").onclick = () => { lang = 1 - lang; render(); };
+byId("clear").onclick = () => selectSignals([]);
+byId("export").onclick = () => {
+  const file = new Blob([JSON.stringify({ model: LeadRouter.defaultModel.version, team, decision }, null, 2)], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "lead-decision.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+render();
+</script>
+</body>
+</html>
